@@ -16,3 +16,25 @@
      <!-- literally just put whatever contents here and it will go inside the card again -->
 </CardDotted>
 ```
+
+# Drawer
+TODO: take a picture of this
+
+### Usage
+```html
+<script setup>
+import { ref } from 'vue'
+import Drawer from './Drawer.vue'
+
+const showDrawer = ref(false)
+</script>
+
+<template>
+  <button @click="showDrawer = true">Open Drawer</button>
+
+  <Drawer :show="showDrawer" @close="showDrawer = false">
+    <h2 class="text-xl font-semibold">Settings</h2>
+    <p>Your drawer content here.</p>
+  </Drawer>
+</template>
+```
