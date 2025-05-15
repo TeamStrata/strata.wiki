@@ -51,3 +51,54 @@ const showDrawer = ref(false)
   </Drawer>
 </template>
 ```
+
+# Modal
+![image](https://github.com/user-attachments/assets/e0bd35dc-bf66-44d5-83cc-196dc4568270)
+### Usage
+```html
+<BaseModal :show="isVisible" @close="isVisible = false">
+  <!-- Modal content goes here -->
+  <h2 class="text-xl font-semibold">Settings</h2>
+  <p>Adjust your preferences below.</p>
+</BaseModal>
+```
+### Props
+* `show` (Boolean): **Required**. Controls whether the modal is visible.
+### Emits
+* `close`: Emitted when the backdrop is clicked.
+
+# Toast
+![image](https://github.com/user-attachments/assets/040b67ee-1b05-4c60-86f6-ddf20cd0c0d8)
+### Usage
+```ts
+// Inside your component
+import Toast from '@/components/Toast.vue'
+
+const toast = ref()
+
+onMounted(() => {
+  toast.value?.showToast('Changes saved!', ToastTypes.SUCCESS)
+})
+```
+
+```html
+<BaseToast ref="toast" />
+```
+### Props
+*None.*
+### Methods (via `ref`)
+* `showToast(message: string, type?: ToastTypes, duration?: number)`:
+  Displays the toast with the given message.
+
+  * `message`: Text to display.
+  * `type`: One of `ToastTypes.SUCCESS`, `ToastTypes.FAIL`, `ToastTypes.WARNING`, `ToastTypes.INFO`. Default is `ToastTypes.WARNING`.
+  * `duration`: How long to show the toast (ms). Default is 5000.
+### Enum
+```ts
+export enum ToastTypes {
+  SUCCESS,
+  FAIL,
+  WARNING,
+  INFO
+}
+```
