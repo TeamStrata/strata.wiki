@@ -17,6 +17,18 @@
 </CardDotted>
 ```
 
+# Badge
+![image](https://github.com/user-attachments/assets/59e3efae-cbf9-4100-9e70-e7b7c05df90f)
+### Usage
+```html
+<BadgeColor color="#ff0000">
+  <!-- Put any content you want inside the badge -->
+  Admin
+</BadgeColor>
+```
+### Props
+* `color` (String): Optional. Hex code for the base color.
+  * Used for border, text, and lightly tinted background.
 # Drawer
 TODO: take a picture of this
 
